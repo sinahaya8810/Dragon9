@@ -23,7 +23,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1222;fon
 .bv{font-size:11px;width:26px;text-shadow:0 1px 2px #000}
 .bg{flex:1;height:9px;background:rgba(10,14,30,.55);border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
 .fill{height:100%;border-radius:6px;transition:width .15s}
-.fill.hp{background:linear-gradient(90deg,#e8384a,#ff7a6a)}.fill.st{background:linear-gradient(90deg,#e8b020,#ffe46a)}
+.fill.hp{background:linear-gradient(90deg,#e8384a,#ff7a6a)}.fill.hp.slime{background:linear-gradient(90deg,#3aa8e8,#8ae4ff)}.fill.st{background:linear-gradient(90deg,#e8b020,#ffe46a)}
 .fill.hu{background:linear-gradient(90deg,#c86a20,#f0a050)}.fill.xp{background:linear-gradient(90deg,#4a8aff,#8ad8ff)}.fill.weak{background:linear-gradient(90deg,#ff5ab8,#ffb0e0)}
 #party{margin-top:6px}
 .pm{background:rgba(10,14,30,.45);border-radius:8px;padding:3px 6px;margin-bottom:3px;font-size:11px;border:1px solid rgba(255,255,255,.12)}
@@ -35,6 +35,22 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1222;fon
 .icons button:active{transform:scale(.92)}
 #mini{width:104px;height:104px;border-radius:12px;border:2px solid rgba(255,255,255,.35);opacity:.92;transition:all .2s}
 #mini.big{width:220px;height:220px}#mini{cursor:pointer}
+#formPick{position:fixed;inset:0;z-index:47;display:none;background:radial-gradient(ellipse at 55% 50%,rgba(22,28,52,.95),rgba(4,6,14,.98));color:#f4dc98;-webkit-user-select:none;user-select:none;touch-action:none}
+#formPick .fpRecent{width:92px;padding:calc(10px + env(safe-area-inset-top)) 6px 10px calc(8px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px;overflow-y:auto;border-right:1px solid rgba(184,145,62,.35)}
+#formPick .fpRT{font-size:11px;text-align:center;opacity:.8;font-family:'Hiragino Mincho ProN','Yu Mincho',serif}
+#formPick .fpR{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px;border-radius:8px;border:1px solid #6a5226;background:rgba(18,26,48,.85);color:#f4dc98;font-size:9px;line-height:1.1}
+#formPick .fpR img{width:74px;height:46px;object-fit:contain}#formPick .fpR span{max-width:78px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#formPick .fpMain{flex:1;display:flex;flex-direction:column;min-width:0}
+#formPick .fpTitle{text-align:center;padding:calc(10px + env(safe-area-inset-top)) 8px 4px;font:700 16px 'Hiragino Mincho ProN','Yu Mincho',serif}#formPick .fpTitle small{display:block;font:11px sans-serif;opacity:.65;margin-top:2px}
+#formPick .fpView{position:relative;flex:1;overflow:hidden;touch-action:none}
+#formPick .fpCard{position:absolute;left:50%;width:min(70vw,380px);height:96px;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;border:2px solid #6a5226;background:linear-gradient(135deg,rgba(28,38,66,.96),rgba(14,20,38,.96));box-shadow:0 4px 14px rgba(0,0,0,.5);transition:border-color .2s,box-shadow .2s}
+#formPick .fpCard.mid{border-color:#e8c66a;box-shadow:0 0 18px rgba(232,198,106,.45),0 6px 18px rgba(0,0,0,.6)}
+#formPick .fpCard img{width:128px;height:80px;object-fit:contain;flex:none;border-radius:8px;background:radial-gradient(circle,rgba(120,140,190,.25),rgba(0,0,0,0) 70%)}
+#formPick .fpInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}#formPick .fpInfo b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#formPick .fpInfo small{font-size:11px;opacity:.75}
+#formPick .fpStar{position:absolute;right:-46px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #6a5226;background:rgba(10,14,28,.8);color:#9a8a6a;font-size:20px;padding:0;line-height:1}
+#formPick .fpStar.on{color:#ffd84a;border-color:#e8c66a;text-shadow:0 0 8px #ffb820}
+#formPick .fpClose{padding:10px 18px;border-radius:10px;border:2px solid #6a5226;background:rgba(18,26,48,.9);color:#f4dc98;font-size:15px}
+#formPick .fpBtns{display:flex;gap:10px;justify-content:center;padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 #warpMap{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(4,6,14,.75);padding:10px}
 #warpMap .wmBox{background:var(--stone),#121a30;border:2px solid #b8913e;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;max-height:96vh;width:min(92vw,560px);color:#f4dc98}
 #warpMap .wmHead{display:flex;align-items:center;gap:8px;font-family:'Hiragino Mincho ProN','Yu Mincho',serif}#warpMap .wmHead span{flex:1;font-size:12px;opacity:.8}
@@ -197,7 +213,7 @@ button.decide:active,button.decide.press{transform:translateY(2px) scale(.98);fi
 <div id="hud">
   <div id="rageFx"></div><div id="rageT"></div><button id="bRage">💢<small>暴走</small><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="33" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle id="rageRing" cx="36" cy="36" r="33" fill="none" stroke="#ff5020" stroke-width="4" stroke-dasharray="207.3" stroke-dashoffset="207.3"/></svg></button>
   <div id="tl">
-    <div class="bar"><span class="bl">HP</span><div class="bg"><div id="bHp" class="fill hp"></div></div><span id="tHp" class="bv"></span></div>
+    <div class="bar"><span class="bl" id="lHp">HP</span><div class="bg"><div id="bHp" class="fill hp slime"></div></div><span id="tHp" class="bv"></span></div>
     <div class="bar"><span class="bl">ST</span><div class="bg"><div id="bSt" class="fill st"></div></div><span class="bv"></span></div>
     <div class="bar"><span class="bl">🍖</span><div class="bg"><div id="bHu" class="fill hu"></div></div><span class="bv"></span></div>
     <div id="party"></div>
@@ -3047,7 +3063,9 @@ class Dragon{
       if(this.walkable(nx,this.pos.z,gy))nz=this.pos.z;else if(this.walkable(this.pos.x,nz,gy))nx=this.pos.x;else{nx=this.pos.x;nz=this.pos.z;this.speed*=0.3;}}
     this.pos.x=nx;this.pos.z=nz;
     if(this.isMount&&!((this.flying||this.sp.float)&&this.pos.y-H(nx,nz)>1.2))collidePush(this.pos,this.radius*0.6);
-    const g2=this.gfn(nx,nz);const fl=this.sp.float;
+    const g2=this.gfn(nx,nz);const down=!this.isMount&&(this.dead||this.weak>0);const fl=this.sp.float&&!down;
+    // 倒された・弱った竜は空中にとどまらず、地面まで落ちる
+    if(down){this.flying=false;if(this.pos.y>g2+0.05&&!this.air){this.air=true;this.vy=Math.min(this.vy,0);}}
     if(this.flying||fl){
       const base=Math.max(g2,WATER_Y);const tgt=base+(this.flying?this.flyH:this.hoverH);
       this.vy=lerp(this.vy,clamp((tgt-this.pos.y)*1.6,-9,9),1-Math.exp(-dt*3));this.pos.y+=this.vy*dt;
@@ -3444,13 +3462,16 @@ function setupInput(){
     if(k==='Escape'){if(panelOpen)closePanel();else openPanel('slime');}
     if(panelOpen)return;
     if(k==='Space'){e.preventDefault();actJump();}if(k==='KeyJ'||k==='KeyK')actAttack();if((k==='KeyE'||k==='KeyF')&&!e.repeat)intDown();if(k==='KeyQ'||k==='KeyL')actSkill();
-    if(k==='KeyR')actRide();if(k==='KeyH')toggleUI();if(k==='KeyM'||k==='Tab'){e.preventDefault();openPanel('slime');}});
+    if(k==='KeyR')actRide();if(k==='KeyV')openFormPick();if(k==='KeyH')toggleUI();if(k==='KeyM'||k==='Tab'){e.preventDefault();openPanel('slime');}});
   addEventListener('keyup',e=>{INP.keys[e.code]=false;if(e.code==='KeyE'||e.code==='KeyF')intUp();});
   const hold=(id,fn,rep)=>{const b=$(id);let iv=null;const st=e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');fn(true);if(rep)iv=setInterval(()=>fn(true),120);};
     const en=e=>{b.classList.remove('on');if(iv){clearInterval(iv);iv=null;}fn(false);};
     b.addEventListener('touchstart',st,{passive:false});b.addEventListener('mousedown',st);b.addEventListener('touchend',en);b.addEventListener('mouseup',en);b.addEventListener('mouseleave',en);};
   hold('bAtk',d=>{if(d)actAttack();},true);hold('bInt',d=>{if(d)intDown();else intUp();});hold('bSkill',d=>{if(d)actSkill();});hold('bJump',d=>{if(d)actJump();});
-  hold('bRide',d=>{if(d)actRide();});hold('bUp',d=>{INP.up=d;},true);hold('bDn',d=>{INP.down=d;},true);
+  // 変身ボタン：タップで変身／戻る、長押しでドラゴン選択
+  {const b=$('bRide');let tm=null,lp=false;const st=e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');lp=false;clearTimeout(tm);tm=setTimeout(()=>{tm=null;lp=true;b.classList.remove('on');openFormPick();},480);};
+   const en=e=>{b.classList.remove('on');if(tm){clearTimeout(tm);tm=null;if(!lp)actRide();}};
+   b.addEventListener('touchstart',st,{passive:false});b.addEventListener('mousedown',st);b.addEventListener('touchend',en);b.addEventListener('mouseup',en);b.addEventListener('mouseleave',()=>{b.classList.remove('on');if(tm){clearTimeout(tm);tm=null;}});b.addEventListener('contextmenu',e=>e.preventDefault());}hold('bUp',d=>{INP.up=d;},true);hold('bDn',d=>{INP.down=d;},true);
   ['bUp','bDn'].forEach(id=>{const b=$(id);const off=()=>{if(id==='bUp')INP.up=false;else INP.down=false;};b.addEventListener('touchend',off);b.addEventListener('mouseup',off);b.addEventListener('mouseleave',off);});
   $('btnEye').onclick=toggleUI;$('eyeRestore').onclick=toggleUI;
   document.querySelectorAll('#tr .icons button[data-tab]').forEach(b=>b.onclick=()=>openPanel(b.dataset.tab));
@@ -3517,9 +3538,11 @@ function toggleUI(){uiHidden=!uiHidden;S.opt.hideUI=uiHidden;document.body.class
 // ================= HUD =================
 let hudT=0,miniT=0;const tagEls=[];
 function updateHUD(dt){
-  $('bHp').style.width=clamp(S.hp/pMaxHp()*100,0,100)+'%';$('bSt').style.width=clamp(S.st/pMaxSt()*100,0,100)+'%';$('bHu').style.width=clamp(S.hunger,0,100)+'%';
+  // 変身中はドラゴンの体力（赤）、スライムのときはスライムの体力（水色）
+  const Mh=player.mount;const hpv=Mh?Mh.hp:S.hp,hpm=Mh?Mh.maxHp:pMaxHp();const bh=$('bHp');bh.style.width=clamp(hpv/hpm*100,0,100)+'%';
+  if(bh._m!==!!Mh){bh._m=!!Mh;bh.classList.toggle('slime',!Mh);$('lHp').textContent=Mh?'竜HP':'HP';}$('bSt').style.width=clamp(S.st/pMaxSt()*100,0,100)+'%';$('bHu').style.width=clamp(S.hunger,0,100)+'%';
   hudT-=dt;if(hudT<=0){hudT=0.2;
-    $('tHp').textContent=Math.ceil(S.hp);
+    $('tHp').textContent=Math.ceil(Math.max(0,hpv));
     let h=slimeHud();for(const uid of []){const dd=S.dragons.find(x=>x.uid===uid);if(!dd)continue;const sp=SP[dd.sp];const mx=maxHpOf(dd);const a=findAlly(uid);const hp=a?a.hp:dd.hp;
       h+=`<div class="pm${player.mount&&player.mount.data===dd?' ride':''}"><span>${EL[sp.el].i}${dd.name||sp.name} <b>Lv${dd.lv}</b>${player.mount&&player.mount.data===dd?' 🐎':''}</span><div class="bg"><div class="fill hp" style="width:${clamp(hp/mx*100,0,100)}%"></div></div></div>`;}
     $('party').innerHTML=h;
@@ -4123,11 +4146,13 @@ function onDragonDown(d,att){
     if(Math.random()<(d.sp.tier>=3?0.5:d.sp.tier>=2?0.2:0.05)){const cr=addItem('crystal',d.stage>=3?2:1);if(cr)msg+=' 💎×'+cr;}
     toast(msg+'　✋で亡骸を捕食できる',3.5);}
   else if(d.isMount){const id=d.sp.id,nm=d.sp.name;revert(true);delete S.forms[id];if(S.formHp)delete S.formHp[id];if(S.lastForm===id)S.lastForm=null;
-    toast(`💔 ${nm}の姿で倒されてしまった…この変身は失われた（もう一度捕食すれば取り戻せる）`,4.5);saveGame();}}
+    const loss=Math.round(S.hp*0.3);S.hp=Math.max(1,S.hp-loss);player.center(_v);floatText(_v,'-'+loss,'#7ad8ff');
+    toast(`💔 ${nm}の姿で倒されてしまった…この変身は失われ、しずくもHPを${loss}失った（もう一度捕食すれば変身を取り戻せる）`,4.5);saveGame();}}
 // ---- 変身 ----
 function transform(spId){if(player.mount||player.devour||player.dead)return;if(!S.forms[spId]){toast('まだ捕食していないドラゴン');return;}
   if(S.st<30){toast('変身にはスタミナ30以上が必要');return;}
   const sp=SP[spId];const d=new Dragon(spId,S.pl.lv,{x:player.pos.x,z:player.pos.z,team:'ally',yaw:player.yaw});
+  if(!S.recentForms)S.recentForms=[];S.recentForms=[spId].concat(S.recentForms.filter(x=>x!==spId)).slice(0,10);
   d.atk+=plATK()*0.6;d.def+=plDEF()*0.6;d.isMount=true;if(!S.formHp)S.formHp={};if(S.formHp[spId]!==undefined)d.hp=Math.max(1,d.maxHp*S.formHp[spId]);game.allies.push(d);player.mount=d;S.lastForm=spId;S.st-=10;
   if(d.canFly()&&player.pos.y-H(player.pos.x,player.pos.z)>1.5){d.flying=true;d.flyH=6;}
   player.center(_v);fxs.burst(_v.x,_v.y,_v.z,50,[0.55,0.9,1],6,1.1,0.35,1);d.anim.roar=1.2;
@@ -4190,7 +4215,7 @@ function actSkill(){if(player.dead||panelOpen||player.devour)return;
   if(player.shootT>0)return;if(!(S.water>0)){toast('水がない！ 川や湖の水辺で✋「水をくむ」をしよう',2.5);return;}if(S.st<8){toast('スタミナが足りない');return;}S.st-=8;S.water--;player.shootT=0.45;player.qv-=6;
   const t=nearestHostile(player,'ally',22,{noWeak:true});player.center(_v);let dx=Math.sin(player.yaw),dy=0.1,dz=Math.cos(player.yaw);
   if(t){entCenter(t,_q);const v=_q.sub(_v);const L=v.length()||1;dx=v.x/L;dy=v.y/L+0.05;dz=v.z/L;player.yaw=Math.atan2(dx,dz);}
-  for(let i=0;i<3;i++)setTimeout(()=>{if(player.mount)return;player.center(_v);spawnProj(player,_v.x+dx*0.6,_v.y+0.2,_v.z+dz*0.6,dx*22,dy*22+1.5,dz*22,'water',plATK()*0.6,[0.55,0.85,1],{grav:3,size:0.22,life:1.2});player.qv-=3;},i*90);}
+  for(let i=0;i<3;i++)setTimeout(()=>{if(player.mount)return;player.center(_v);spawnProj(player,_v.x+dx*0.6,_v.y+0.2,_v.z+dz*0.6,dx*22,dy*22+1.5,dz*22,'water',plATK()*0.48,[0.55,0.85,1],{grav:3,size:0.22,life:1.2});player.qv-=3;},i*90);}
 function actJump(){if(player.dead||panelOpen||player.devour)return;
   if(player.mount){const m=player.mount;
     if(m.canFly()){if(m.flying&&H(m.pos.x,m.pos.z)<-0.7&&!m.sp.swim){toast('水の上には着陸できない');return;}m.flying=!m.flying;m.flyH=Math.max(m.flyH,9);if(m.flying){m.anim.roar=0.6;m.vy=5;}toast(m.flying?'飛び立った！ ▲▼で高度を調整':'着陸する',1.2);}
@@ -4222,7 +4247,7 @@ function actInteract(){if(player.dead||panelOpen||player.devour)return;const c=f
       S.water=WATER_MAX;player.qv+=4;player.center(_v);fxs.burst(_v.x,_v.y,_v.z,18,[0.55,0.85,1],3,0.6,0.15,6);toast(`💧 水をくんだ！（水鉄砲 ${S.water}/${WATER_MAX}発）`,2);break;
     default:toast('近くに食べられるものはない');}}
 function slimeHud(){const P=S.pl;let h=`<div class="pm"><span>💧 しずく <b>Lv${P.lv}</b> <small>捕食上限Lv${devourLimit()}</small></span><div class="bg"><div class="fill xp" style="width:${clamp(P.xp/xpNeed(P.lv)*100,0,100)}%"></div></div></div>`;
-  const m=player.mount;if(m)h+=`<div class="pm ride"><span>${EL[m.sp.el].i} ${m.sp.name}に変身中</span><div class="bg"><div class="fill hp" style="width:${clamp(m.hp/m.maxHp*100,0,100)}%"></div></div></div>`;
+  const m=player.mount;if(m)h+=`<div class="pm ride"><span>${EL[m.sp.el].i} ${m.sp.name}に変身中</span></div>`;
   h+=`<div class="pm"><span>🫙 体内 ${carried()}/${plCap()}</span></div>`;return h;}
 function devourTag(d){const c=devourCheck(d);return c.ok?'<div class="tw">💧 捕食できる！ ✋</div>':c.full?'<div class="tw" style="color:#ffe08a">🔪 胃袋がいっぱい：✋長押しで分解</div>':`<div class="tw" style="color:#ffb0b0">🚫 ${c.msg}</div>`;}
 
@@ -5178,6 +5203,69 @@ function voidAtmos(dt){if(!VOID.on)return;const U=ATM.skyU;const k=0.5+0.5*Math.
   // 紫の粒子がただよう
   if(Math.random()<dt*14){const P=player.mount||player;fx.spawn(P.pos.x+rnd(-25,25),P.pos.y+rnd(0,12),P.pos.z+rnd(-25,25),rnd(-0.3,0.3),rnd(0.2,0.8),rnd(-0.3,0.3),3.5,0.12,[0.7,0.4,1],0,1);}}
 function voidSpawnPick(){const list=VOID_SP;let tot=0;for(const s of list)tot+=s.w;let r=Math.random()*tot;for(const s of list){r-=s.w;if(r<=0)return s;}return list[0];}
+// ================= 変身ボタン長押し：ドラゴン選択（世界が止まり、カードをスライドして選ぶ） =================
+const FP={open:false,pos:0,vel:0,list:[],drag:null,anim:0,thumbQ:[],built:false};
+const THUMBS={};let THR=null;
+// 小さな見本画像を作る専用の描画（変身一覧のカード用）
+function thumbRenderer(){if(THR)return THR;const c=document.createElement('canvas');c.width=240;c.height=150;
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(240,150,false);
+  const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x5a5a6a,0.85));const dl=new THREE.DirectionalLight(0xfff4e0,0.9);dl.position.set(4,8,6);sc.add(dl);
+  const cam=new THREE.PerspectiveCamera(32,240/150,0.1,400);THR={c,r,sc,cam};return THR;}
+function thumbKey(id){return id+'_'+stageOf(S.pl.lv);}
+function makeThumb(id){const k=thumbKey(id);if(THUMBS[k])return THUMBS[k];const T=thumbRenderer();const sp=SP[id],st=stageOf(S.pl.lv);
+  const rig=new DragonRig(sp,st,T.sc);rig.place(0,0,0,0,()=>0);const alt=sp.float?hoverOf(sp,st):0;
+  for(let i=0;i<3;i++)rig.update(0.05,{x:0,y:alt,z:0,yaw:0,speed:0,vy:0,fb:sp.float?1:0,ground:()=>0,look:0,maxSpd:sp.spd});
+  T.sc.updateMatrixWorld();let cx=0,cy=rig.G.hipH||rig.G.S*0.5,cz=0,sz=rig.G.len;
+  if(THREE.Box3){const b=new THREE.Box3().setFromObject(rig.g||T.sc);if(isFinite(b.min.x)){cx=(b.min.x+b.max.x)/2;cy=(b.min.y+b.max.y)/2;cz=(b.min.z+b.max.z)/2;sz=Math.max(b.max.x-b.min.x,(b.max.y-b.min.y)*1.6,b.max.z-b.min.z)||sz;}}const D=sz*0.98+0.4;const a=0.75;
+  T.cam.position.set(cx+Math.sin(a)*D,cy+D*0.35,cz+Math.cos(a)*D);T.cam.lookAt(cx,cy,cz);if(T.r.setClearColor)T.r.setClearColor(0x000000,0);T.r.render(T.sc,T.cam);
+  let url='';try{url=T.c.toDataURL('image/png');}catch(e){}rig.dispose();THUMBS[k]=url;return url;}
+function fpOrder(){const ids=Object.keys(S.forms);const fav=S.favForms||{};const rec=S.recentForms||[];
+  return ids.sort((a,b)=>(fav[b]?1:0)-(fav[a]?1:0)||((rec.indexOf(a)<0?99:rec.indexOf(a))-(rec.indexOf(b)<0?99:rec.indexOf(b)))||SP[a].name.localeCompare(SP[b].name,'ja'));}
+function openFormPick(){if(player.dead||player.devour||panelOpen)return;if(game.rampage){toast('💢 暴走中は変身を選べない',1.5);return;}
+  const ids=Object.keys(S.forms);if(!ids.length){toast('ドラゴンを捕食して消化しきると変身できるようになる');return;}
+  FP.open=true;panelOpen=true;FP.list=fpOrder();const cur=player.mount?player.mount.sp.id:S.lastForm;FP.pos=Math.max(0,FP.list.indexOf(cur));FP.vel=0;
+  let el=$('formPick');if(!el){el=document.createElement('div');el.id='formPick';document.body.appendChild(el);fpBind(el);}
+  el.style.display='flex';fpBuild();FP.thumbQ=FP.list.concat((S.recentForms||[]).filter(id=>S.forms[id])).filter(id=>!THUMBS[thumbKey(id)]);fpLoop();}
+function closeFormPick(){FP.open=false;panelOpen=false;const el=$('formPick');if(el)el.style.display='none';}
+function fpBuild(){const el=$('formPick');const fav=S.favForms||{};const rec=(S.recentForms||[]).filter(id=>S.forms[id]).slice(0,10);
+  el.innerHTML=`<div class="fpRecent">${rec.length?'<div class="fpRT">最近使った</div>':''}${rec.map(id=>`<button class="fpR" data-fr="${id}"><img data-th="${id}" alt=""><span>${SP[id].name}</span></button>`).join('')}</div>
+   <div class="fpMain"><div class="fpTitle">変身するドラゴンを選ぶ<small>上下にスライド・まん中をタップで変身</small></div><div class="fpView" id="fpView">
+   ${FP.list.map((id,i)=>{const sp=SP[id];return `<div class="fpCard" data-i="${i}"><img data-th="${id}" alt=""><div class="fpInfo"><b>${EL[sp.el].i} ${sp.name}</b><small>${sizeClass(sp)}　💨 ${spdStars(sp)}${sp.canFly?'　飛行':''}${sp.swim?'　泳ぐ':''}</small></div>
+     <button class="fpStar ${fav[id]?'on':''}" data-fav="${id}">${fav[id]?'★':'☆'}</button></div>`;}).join('')}</div>
+   <div class="fpBtns"><button class="fpClose" data-fp="close">とじる</button><button class="decide on" data-fp="go">✨ 変身する</button></div></div>`;
+  fpThumbs();fpLayout();
+  el.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.fav;if(!S.favForms)S.favForms={};if(S.favForms[id])delete S.favForms[id];else S.favForms[id]=true;
+    b.classList.toggle('on',!!S.favForms[id]);b.textContent=S.favForms[id]?'★':'☆';saveGame();});
+  el.querySelectorAll('[data-fr]').forEach(b=>b.onclick=e=>{e.stopPropagation();fpChoose(b.dataset.fr);});
+  el.querySelector('[data-fp="close"]').onclick=e=>{e.stopPropagation();closeFormPick();};
+  el.querySelector('[data-fp="go"]').onclick=e=>{e.stopPropagation();fpChoose(FP.list[Math.round(FP.pos)]);};}
+function fpThumbs(){const el=$('formPick');if(!el)return;el.querySelectorAll('img[data-th]').forEach(im=>{const u=THUMBS[thumbKey(im.dataset.th)];if(u&&im.src!==u)im.src=u;});}
+const FP_SP=118;
+function fpLayout(){const el=$('formPick');if(!el)return;const v=el.querySelector('#fpView');if(!v)return;const H2=v.clientHeight/2;
+  v.querySelectorAll('.fpCard').forEach(c=>{const i=+c.dataset.i;const d=i-FP.pos;const ad=Math.abs(d);
+    if(ad>4.5){c.style.display='none';return;}c.style.display='';const s=1.16-Math.min(1,ad)*0.44-Math.max(0,ad-1)*0.05;const y=d*FP_SP+Math.sign(d)*Math.min(1,ad)*26;
+    c.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${s})`;c.style.top=H2+'px';c.style.opacity=String(Math.max(0,1-ad*0.28));c.style.zIndex=String(100-Math.round(ad*10));c.classList.toggle('mid',ad<0.5);});}
+function fpChoose(id){if(!id||!S.forms[id])return;closeFormPick();
+  if(player.mount&&player.mount.sp.id===id){toast('もうその姿になっている',1.5);return;}
+  if(player.mount){if(game.rampage)return;revert();}transform(id);}
+function fpBind(el){const view=()=>el.querySelector('#fpView');
+  const yOf=e=>(e.touches?e.touches[0]:e).clientY;
+  el.addEventListener('touchstart',e=>{e.stopPropagation();},{passive:true});
+  const down=e=>{const v=view();if(!v||!v.contains(e.target)||e.target.closest('.fpStar'))return;FP.drag={y:yOf(e),p:FP.pos,t:performance.now(),moved:0,lastY:yOf(e),lastT:performance.now()};FP.vel=0;};
+  const move=e=>{const D=FP.drag;if(!D)return;e.preventDefault();const y=yOf(e);const dy=y-D.y;D.moved=Math.max(D.moved,Math.abs(dy));FP.pos=clamp(D.p-dy/FP_SP,-0.4,FP.list.length-0.6);
+    const now=performance.now();const dt=Math.max(1,now-D.lastT);FP.vel=-(y-D.lastY)/FP_SP/(dt/1000)*0.6+FP.vel*0.4;D.lastY=y;D.lastT=now;fpLayout();};
+  const up=e=>{const D=FP.drag;if(!D)return;FP.drag=null;
+    if(D.moved<8){const c=e.target.closest&&e.target.closest('.fpCard');if(c){const i=+c.dataset.i;if(Math.abs(i-FP.pos)<0.5)fpChoose(FP.list[i]);else{FP.vel=0;FP.target=i;}}}};
+  el.addEventListener('mousedown',down);el.addEventListener('touchstart',down,{passive:true});
+  addEventListener('mousemove',move,{passive:false});addEventListener('touchmove',e=>{if(FP.drag)move(e);},{passive:false});
+  addEventListener('mouseup',up);addEventListener('touchend',up);
+  el.addEventListener('wheel',e=>{if(!FP.open)return;e.preventDefault();FP.pos=clamp(FP.pos+e.deltaY/FP_SP*0.6,0,FP.list.length-1);FP.vel=0;FP.target=undefined;fpLayout();},{passive:false});}
+function fpLoop(){if(!FP.open)return;requestAnimationFrame(fpLoop);const dt=1/60;
+  if(!FP.drag){if(FP.target!==undefined){FP.pos=lerp(FP.pos,FP.target,0.22);if(Math.abs(FP.pos-FP.target)<0.01){FP.pos=FP.target;FP.target=undefined;}}
+    else{FP.pos+=FP.vel*dt;FP.vel*=0.9;const tgt=Math.round(clamp(FP.pos,0,FP.list.length-1));if(Math.abs(FP.vel)<1.2)FP.pos=lerp(FP.pos,tgt,0.2);}
+    FP.pos=clamp(FP.pos,-0.4,FP.list.length-0.6);fpLayout();}
+  // 見本画像を少しずつ作る（1フレーム1枚）
+  if(FP.thumbQ.length){const near=FP.thumbQ.sort((a,b)=>Math.abs(FP.list.indexOf(a)-FP.pos)-Math.abs(FP.list.indexOf(b)-FP.pos));const id=near.shift();try{makeThumb(id);}catch(e){THUMBS[thumbKey(id)]='';}fpThumbs();}}
 // ================= 初期化 =================
 let player=null,biomeGridG=null;
 const SKY_NIGHT=0x141a38;const _sunDir=new THREE.Vector3();const _camT=new THREE.Vector3();const _skyC=new THREE.Color();const _tmpC=new THREE.Color();
@@ -5218,8 +5306,11 @@ function init(){
 let last=0,saveT=15,spawnT=0,discT=0,bioT=0,ambT=0,envT=0;
 function loop(now){requestAnimationFrame(loop);let dt=(now-last)/1000;last=now;if(!(dt>0))dt=0.016;dt=Math.min(dt,0.05);
   updateIncubator(dt);
-  if(panelOpen){pvUpdate(dt);updateToast(dt);return;}
-  game.t+=dt;const inp=readInput();
+  // 体内タブを見ている間は時間を止めない（消化・孵化・敵の動きも進む）
+  const bagLive=panelOpen&&curTab==='bag'&&!$('panel').classList.contains('hidden')&&!warpOpen&&!FP.open;
+  if(panelOpen&&!bagLive){pvUpdate(dt);updateToast(dt);return;}
+  game.t+=dt;const inp=readInput();if(bagLive){inp.mag=0;inp.dx=0;inp.dz=0;inp.runOn=false;INP.up=false;INP.down=false;
+    game.bagRT=(game.bagRT||0)-dt;if(game.bagRT<=0){game.bagRT=0.5;const B=$('pBody')||$('panel');const sc=B?B.scrollTop:0;renderPanel();if(B)B.scrollTop=sc;}}
   try{
   // --- プレイヤー／騎乗 ---
   const m=player.mount;
